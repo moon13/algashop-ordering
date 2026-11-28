@@ -181,5 +181,33 @@ public class ShoppingCartControllerIT {
     }
 
 
+    @Test
+    public void shouldNotAddProductToShoppingCartNotFound() {
+
+        UUID invalidShoppingCartId = UUID.randomUUID();
+
+        String json = AlgaShopResourceUtils.readContent(
+                "json/add-product-to-shopping-cart.json"
+        );
+
+        RestAssured
+                .given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(json)
+                .when()
+                .post("/api/v1/shopping-carts/{shoppingCartId}/items",
+                        invalidShoppingCartId)
+                .then()
+                .assertThat()
+                .contentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE)
+                .statusCode(HttpStatus.NOT_FOUND.value());
+
+        Assertions.assertThat(
+                shoppingCartRepository.existsById(invalidShoppingCartId)
+        ).isFalse();
+    }
+
+
 
 }
