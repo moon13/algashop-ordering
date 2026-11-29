@@ -25,6 +25,13 @@ public class ShoppingCartPersistenceEntityTestDataBuilder {
                 ));
     }
 
+    public static ShoppingCartPersistenceEntityBuilder invalidShoppingCart() {
+        return existingShoppingCart()
+                .items(Set.of(
+                        invalidItem().build()
+                ));
+    }
+
     public static ShoppingCartItemPersistenceEntity.ShoppingCartItemPersistenceEntityBuilder existingItem() {
         return ShoppingCartItemPersistenceEntity.builder()
                 .id(IdGenerator.generateTimeBasedUUID())
@@ -45,5 +52,16 @@ public class ShoppingCartPersistenceEntityTestDataBuilder {
                 .name("Mouse pad")
                 .productId(IdGenerator.generateTimeBasedUUID())
                 .available(true);
+    }
+
+    public static ShoppingCartItemPersistenceEntity.ShoppingCartItemPersistenceEntityBuilder invalidItem() {
+        return ShoppingCartItemPersistenceEntity.builder()
+                .id(IdGenerator.generateTimeBasedUUID())
+                .price(new BigDecimal(100))
+                .quantity(2)
+                .totalAmount(new BigDecimal(200))
+                .name("Keyboard")
+                .productId(IdGenerator.generateTimeBasedUUID())
+                .available(false);
     }
 }

@@ -28,7 +28,7 @@ import org.springframework.test.annotation.DirtiesContext;
 
 import java.util.UUID;
 
-import static com.algaworks.algashop.ordering.infrastructure.persistence.entity.ShoppingCartPersistenceEntityTestDataBuilder.existingShoppingCart;
+import static com.algaworks.algashop.ordering.infrastructure.persistence.entity.ShoppingCartPersistenceEntityTestDataBuilder.*;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
 import static io.restassured.config.JsonConfig.*;
 
@@ -207,6 +207,36 @@ public class OrderControllerIT {
 
         boolean orderExists = orderRepository.existsById(new OrderId(orderDetailOutput.getId()).value().toLong());
         Assertions.assertThat(orderExists).isTrue();
+    }
+
+
+    @Test
+    public void shouldNotCreateOrderUsingInvalidShoppingCart() {
+        var shoppingCartPersistence = invalidShoppingCart()
+                .id(validShoppingCartId)
+                .customer(customerRepository.getReferenceById(validCustomerId))
+                .build();
+        shoppingCartRepository.save(shoppingCartPersistence);
+
+        long ordersBefore = orderRepository.count();
+
+        String json = AlgaShopResourceUtils.readContent("json/create-order-with-shopping-cart.json");
+
+                RestAssured
+                .given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType("application/vnd.order-with-shopping-cart.v1+json")
+                .body(json)
+                .when()
+                .post("/api/v1/orders")
+                .then()
+                .assertThat()
+                .contentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE)
+                .statusCode(HttpStatus.UNPROCESSABLE_ENTITY.value());
+
+        long ordersAfter = orderRepository.count();
+
+        Assertions.assertThat(ordersAfter).isEqualTo(ordersBefore);
     }
 
 }
