@@ -4,6 +4,7 @@ import com.algaworks.algashop.ordering.domain.model.commons.*;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 public class CustomerTestDataBuilder {
 
@@ -17,7 +18,7 @@ public class CustomerTestDataBuilder {
 
         return Customer.brandNew().document(new Document("255-08-0578"))
                 .phone(new Phone("478-256-2504"))
-                .email(new Email("john.doe@gmail.com"))
+                .email(new Email("john.doe_"+ UUID.randomUUID()+"@gmail.com"))
                 .fullName(new FullName("John","Doe"))
                 .birthDate(new BirthDate(LocalDate.of(1991, 7, 5)))
                 .promotionNotificationsAllowed(false)
@@ -42,7 +43,7 @@ public class CustomerTestDataBuilder {
                 .archivedAt(null)
                 .loyaltyPoints(new LoyaltyPoints(0))
                 .phone(new Phone("478-256-2504"))
-                .email(new Email("john.doe@gmail.com"))
+                .email(new Email("john.doe_"+ UUID.randomUUID()+"@gmail.com"))
                 .fullName(new FullName("John","Doe"))
                 .birthDate(new BirthDate(LocalDate.of(1991, 7, 5)))
                 .document(new Document("111-111-111"))
