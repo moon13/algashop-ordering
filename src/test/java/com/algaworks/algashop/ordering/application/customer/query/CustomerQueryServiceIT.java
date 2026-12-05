@@ -19,8 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.OffsetDateTime;
 
 @SpringBootTest
-@Sql(scripts="classpath:sql/clean-database.sql", executionPhase =  Sql.ExecutionPhase.BEFORE_TEST_METHOD)
-@Sql(scripts="classpath:sql/clean-database.sql", executionPhase =  Sql.ExecutionPhase.AFTER_TEST_CLASS)
+@Sql(scripts="classpath:db/clean/afterMigrate.sql", executionPhase =  Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts="classpath:db/clean/afterMigrate.sql", executionPhase =  Sql.ExecutionPhase.AFTER_TEST_CLASS)
 @Transactional
 //@TestPropertySource(properties="spring.flyway.locations=classpath:db/migration")
 class CustomerQueryServiceIT {
