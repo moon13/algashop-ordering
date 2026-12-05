@@ -13,11 +13,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 
 @SpringBootTest
+@Sql(scripts="classpath:sql/clean-database.sql", executionPhase =  Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts="classpath:sql/clean-database.sql", executionPhase =  Sql.ExecutionPhase.AFTER_TEST_CLASS)
 @Transactional
 //@TestPropertySource(properties="spring.flyway.locations=classpath:db/migration")
 class CustomerQueryServiceIT {
