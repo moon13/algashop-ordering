@@ -58,6 +58,9 @@ public class OrderControllerIT {
     private static final UUID validProductId = UUID.fromString("fffe6ec2-7103-48b3-8e4f-3b58e43fb75a");
     private static final UUID validShoppingCartId = UUID.fromString("4f31582a-66e6-4601-a9d3-ff608c2d4461");
 
+    private static final UUID anotherCustomerId =
+            UUID.fromString("3a4b5c6d-7e8f-9a0b-1c2d-3e4f5a6b7c8d");
+
     private WireMockServer wireMockProductCatalog;
 
     private WireMockServer wireMockRapidex;
@@ -174,12 +177,6 @@ public class OrderControllerIT {
 
     @Test
     public void shouldCreateOrderUsingShoppingCart() {
-        var shoppingCartPersistence = existingShoppingCart()
-                .id(validShoppingCartId)
-                .customer(customerRepository.getReferenceById(validCustomerId))
-                .build();
-        shoppingCartRepository.save(shoppingCartPersistence);
-
         String json = AlgaShopResourceUtils.readContent("json/create-order-with-shopping-cart.json");
 
         OrderDetailOutput orderDetailOutput = RestAssured
@@ -207,17 +204,25 @@ public class OrderControllerIT {
 
     @Test
     public void shouldNotCreateOrderUsingInvalidShoppingCart() {
+        UUID invalidShoppingCartId = UUID.randomUUID();
+
         var shoppingCartPersistence = invalidShoppingCart()
-                .id(validShoppingCartId)
-                .customer(customerRepository.getReferenceById(validCustomerId))
+                .id(invalidShoppingCartId)
+                .customer(customerRepository.getReferenceById(anotherCustomerId))
                 .build();
+
         shoppingCartRepository.save(shoppingCartPersistence);
 
         long ordersBefore = orderRepository.count();
 
-        String json = AlgaShopResourceUtils.readContent("json/create-order-with-shopping-cart.json");
+        String json = AlgaShopResourceUtils.readContent(
+                "json/create-order-with-shopping-cart.json"
+        ).replace(
+                validShoppingCartId.toString(),
+                invalidShoppingCartId.toString()
+        );
 
-                RestAssured
+        RestAssured
                 .given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .contentType("application/vnd.order-with-shopping-cart.v1+json")
