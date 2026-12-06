@@ -5,6 +5,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/ordering_test
     username: postgres
     password: postgres
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 0
   jpa:
     database-platform:
     hibernate:
